@@ -8,9 +8,9 @@ It is a preparation tool. It never clicks, withdraws, equips, moves, predicts bo
 in-fight advice, and it makes no network requests.
 
 > **Status:** builds and passes its automated tests, and its DPS matches the OSRS Wiki DPS calculator on 364
-> loadouts. In the live game, the plugin starts and *Optimise My Setup* works against a real bank; the other
-> features are still being checked in game. See [docs/verification-report.md](docs/verification-report.md)
-> for exactly what has and has not been verified.
+> loadouts. Every feature has been checked in the live game (bank reading, optimising, bank highlighting and
+> bank tags, tile packs, profiles across a restart, upgrade prices). See
+> [docs/verification-report.md](docs/verification-report.md) for exactly what was checked and how.
 
 ## Features
 
