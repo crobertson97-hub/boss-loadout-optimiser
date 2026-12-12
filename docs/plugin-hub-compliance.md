@@ -73,14 +73,14 @@ tile packs never leave the machine (other than RuneLite's own optional profile s
 
 ## Submission steps (not performed)
 
-1. Create a **public GitHub repository** containing this project (it currently has no commits and no remote).
-2. Add an `icon.png` (optional, ≤ 48×72) and screenshots to the README once you have tested in game.
+1. Make the GitHub repository **public** (done: `crobertson97-hub/boss-loadout-optimiser`).
+2. Add an `icon.png` (optional, ≤ 48×72, repository root) and screenshots to the README once you have tested in game.
 3. Fork [runelite/plugin-hub](https://github.com/runelite/plugin-hub) and add `plugins/boss-loadout-optimiser`:
    ```
    repository=https://github.com/<you>/boss-loadout-optimiser.git
    commit=<full 40-character commit hash>
    ```
 4. Open a pull request. Describe the features, state that the plugin makes no network requests, and raise
-   the clarification items above. Per the template's rules, PRs produced with AI assistance should end
-   their description with `Generated-by: Claude Code`.
+   the clarification items above. (The plugin-hub repository has no PR template; the README only asks for a
+   short description of what the plugin does.)
 5. Respond to review; update the `commit=` line for every change.

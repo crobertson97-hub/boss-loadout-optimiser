@@ -22,7 +22,7 @@ macOS: `brew install --cask temurin@17` · Debian/Ubuntu: `sudo apt install open
 ## 2. Open the project
 
 ```powershell
-cd C:\Users\Callum.Robertson\Projects\boss-loadout-optimiser
+cd path\to\boss-loadout-optimiser
 ```
 
 **IntelliJ IDEA:** *File → Open…* → select the folder → *Open as Project* → trust it. IntelliJ imports the
@@ -120,7 +120,7 @@ because driving the game client with automation is against Jagex's rules. Please
 
 | Symptom | Cause / fix |
 |---|---|
-| `java.io.IOException: Unable to establish loopback connection` from Gradle | Java cannot create its internal socket files in `%TEMP%` (seen on this machine, whose temp path is the short form `C:\Users\CALLUM~1.ROB\…`). **Use the scripts in `scripts\`**: they set `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=<project>\.tmp\sock`. To run `gradlew` by hand: `. .\scripts\_env.ps1` first. In IntelliJ add that `-D…` option to *Gradle → VM options*. |
+| `java.io.IOException: Unable to establish loopback connection` from Gradle | Java cannot create its internal socket files in `%TEMP%` (seen on Windows machines whose temp path uses the 8.3 short form, such as `C:\Users\FIRSTN~1.LAS\…`). **Use the scripts in `scripts\`**: they set `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=<project>\.tmp\sock`. To run `gradlew` by hand: `. .\scripts\_env.ps1` first. In IntelliJ add that `-D…` option to *Gradle → VM options*. |
 | Client window never appears; log shows `error fetching runtime config`, `Failed to get jav_config`, `Error loading RS!`, HTTP 403 | Something between the PC and the internet is blocking RuneLite / Jagex servers. On the work laptop this is the **Cato Networks security client installed on the laptop itself** (checked 2026-11-19: it signs every HTTPS connection and returns 403 for `api.runelite.net`, `static.runelite.net` and `oldschool.runescape.com`), so it applies on any network, including a phone hotspot. Nothing in the plugin can change that and it should not be worked around. Run the client on a personal computer instead: clone the repository there and use the same script. Building and testing do **not** need those servers once dependencies are cached. |
 | `No JDK found` / `javac` missing | `JAVA_HOME` points at a JRE. Install a JDK or set `JAVA_HOME` to one; the scripts search `C:\Program Files\Java` and `Eclipse Adoptium`. |
 | `Could not resolve net.runelite:client` | No access to `repo.runelite.net` (proxy/VPN). On a TLS-inspecting corporate network Java must trust the inspection root CA; `~/.gradle/gradle.properties` on this machine already sets `javax.net.ssl.trustStoreType=Windows-ROOT`. |

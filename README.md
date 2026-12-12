@@ -7,9 +7,10 @@ upgrades, and manages static ground-marker tile packs for the fight.
 It is a preparation tool. It never clicks, withdraws, equips, moves, predicts boss attacks or gives
 in-fight advice, and it makes no network requests.
 
-> **Status:** builds and passes its automated tests; **not yet tested in the live game and not submitted to
-> the Plugin Hub.** See [docs/verification-report.md](docs/verification-report.md) for exactly what has and
-> has not been verified.
+> **Status:** builds and passes its automated tests, and its DPS matches the OSRS Wiki DPS calculator on 364
+> loadouts. In the live game, the plugin starts and *Optimise My Setup* works against a real bank; the other
+> features are still being checked in game. See [docs/verification-report.md](docs/verification-report.md)
+> for exactly what has and has not been verified.
 
 ## Features
 
@@ -50,7 +51,8 @@ Bosses are JSON definitions; a boss is only offered once its data is validated (
 ## Quick start (Windows)
 
 ```powershell
-cd C:\Users\Callum.Robertson\Projects\boss-loadout-optimiser
+git clone https://github.com/crobertson97-hub/boss-loadout-optimiser.git
+cd boss-loadout-optimiser
 powershell -ExecutionPolicy Bypass -File scripts\test.ps1        # run the tests
 powershell -ExecutionPolicy Bypass -File scripts\run-local.ps1   # start RuneLite with the plugin
 ```
